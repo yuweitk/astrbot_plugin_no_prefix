@@ -1,0 +1,45 @@
+{
+  "enabled": {
+    "description": "总开关",
+    "type": "bool",
+    "default": true,
+    "hint": "关掉之后恢复 AstrBot 原本的唤醒规则（@ 或唤醒前缀）"
+  },
+  "platforms": {
+    "description": "生效平台",
+    "type": "list",
+    "default": ["qq_official", "qq_official_webhook"],
+    "hint": "留空表示所有平台；一般只填 QQ 官方机器人，避免影响 aiocqhttp 那边"
+  },
+  "groups": {
+    "description": "生效群",
+    "type": "list",
+    "default": [],
+    "hint": "填群号 / 群 openid，留空表示全部群。只想在特定群免前缀就填这里"
+  },
+  "mode": {
+    "description": "放行范围",
+    "type": "string",
+    "default": "command",
+    "options": ["command", "all"],
+    "hint": "command：只有看起来像指令的消息才放行（推荐）；all：所有群消息都当成唤醒，大模型也会跟着回"
+  },
+  "extra_commands": {
+    "description": "额外指令词",
+    "type": "list",
+    "default": [],
+    "hint": "没有用标准指令注册、自己判断关键字的那类插件，把词写在这里，例如 抽老婆"
+  },
+  "include_private": {
+    "description": "私聊也免前缀",
+    "type": "bool",
+    "default": false,
+    "hint": "私聊本来就不需要 @，一般不用开"
+  },
+  "debug_log": {
+    "description": "调试日志",
+    "type": "bool",
+    "default": false,
+    "hint": "打开后每次放行都会在日志里打印消息内容，方便确认是插件生效还是 AstrBot 自己唤醒的"
+  }
+}

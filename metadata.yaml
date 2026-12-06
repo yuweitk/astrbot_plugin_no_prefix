@@ -1,0 +1,22 @@
+name: astrbot_plugin_no_prefix
+display_name: 免前缀指令
+short_desc: QQ 官方机器人开启「获取群内全部消息」后，群里的指令不用 / 或 @ 也能直接触发。
+desc: |
+  QQ 官方机器人在开启「获取群内全部消息」之后，能收到群里所有消息，但 AstrBot 仍然只把
+  「被 @」或「带唤醒前缀」的消息当成指令，普通消息里写指令不会响应。
+
+  这个插件在 AstrBot 的唤醒判定阶段做一次前置判断：消息看起来是已注册的指令（或者你额外配置
+  的词），就把它标成「已唤醒」，后续的指令处理器正常接管。默认只放行指令，普通聊天不会触发大模型。
+version: "1.0.0"
+astrbot_version: ">=4.0.0"
+author: yuweitk
+repo: https://github.com/yuweitk/astrbot_plugin_no_prefix
+category: utility
+support_platforms:
+  - qq_official
+  - qq_official_webhook
+tags:
+  - 指令
+  - 免前缀
+  - 唤醒
+  - QQ官方
